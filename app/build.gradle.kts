@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -31,7 +32,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
-
+val roomVersion = "2.8.5"
 dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
@@ -44,5 +45,13 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.livedata.ktx)
+    // Room
+    implementation("androidx.room:room-runtime:$roomVersion")
+
+    // Kotlin extensions and Coroutines support
+    implementation("androidx.room:room-ktx:$roomVersion")
+
+    // Room compiler
+    ksp("androidx.room:room-compiler:$roomVersion")
 
 }
