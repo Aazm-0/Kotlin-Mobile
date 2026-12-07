@@ -6,12 +6,8 @@
     android:gravity="center"
     android:padding="20dp">
 
-    <TextView
-        android:id="@+id/textView"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclID"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Your message will appear here"
-        android:textSize="24sp" />
-
+        android:layout_height="match_parent" />
 </LinearLayout>

@@ -5,17 +5,38 @@
     android:orientation="vertical"
     android:padding="20dp">
 
+    <TextView
+        android:id="@+id/textView_Date"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Selected Date:" />
+
     <EditText
         android:id="@+id/editValue"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:hint="Enter some text"
         android:inputType="text" />
 
-    <Button
-        android:id="@+id/vButton"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Send to Page 2" />
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnClear"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="0"
+            android:text="Clear" />
+
+        <Button
+            android:id="@+id/vButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Send to Page 2" />
+
+    </LinearLayout>
 
 </LinearLayout>

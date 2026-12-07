@@ -27,8 +27,9 @@ class MainActivity : AppCompatActivity() {
         // Connect the tabs to the ViewPager2
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
             tab.text = when (position) {
-                0 -> "Page 1"
-                1 -> "Page 2"
+                0 -> "Date Picked"
+                1 -> "Note"
+                2 -> "All Notes"
                 else -> ""
             }
         }.attach()
