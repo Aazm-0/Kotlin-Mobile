@@ -1,35 +1,25 @@
 package com.example.fragmentsviewmodel
 
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 
+data class Note(val date: String, val text: String)
+
 class MyViewModel : ViewModel() {
 
-    private val _value = MutableLiveData<String>()
-    private val _date = MutableLiveData<String>()
-    private val _notes = MutableLiveData<MutableList<Note>>()
+    private val _date = MutableLiveData("00/00/00")
+    val date: LiveData<String> = _date
 
-    val value: MutableLiveData<String>
-        get() = _value
-    val date: MutableLiveData<String>
-        get() = _date
-    val notes: MutableLiveData<MutableList<Note>>
-        get() = _notes
+    private val _notes = MutableLiveData<List<Note>>(emptyList())
+    val notes: LiveData<List<Note>> = _notes
 
-    init {
-        _value.value = "default"
-        _date.value = "00/00/00"
+    fun setDate(newDate: String) {
+        _date.value = newDate
     }
 
+    // Here the notes appends the date value from the model here not the actual file thus
     fun addNote(text: String) {
-        val currentDate = _date.value ?: "00/00/00"
-
-        _notes.value = (_notes.value ?: mutableListOf()).apply {
-            add(Note(currentDate, text))
-        }
+        _notes.value = _notes.value.orEmpty() + Note(_date.value.orEmpty(), text)
     }
-}
-
-data class Note(var date: String , var text:String){
-
 }

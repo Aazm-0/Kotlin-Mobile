@@ -13,9 +13,9 @@ class PageAdapter(activity: FragmentActivity) :
 
     override fun createFragment(position: Int): Fragment {
         return when (position) {
-            0 -> Page3DatePicker()
-            1 -> Page1Fragment()
-            2 -> Page2Fragment()
+            0 -> DatePickerFragment()
+            1 -> NoteEntryFragment()
+            2 -> NoteListFragment()
             else -> throw IllegalArgumentException(
                 "Invalid position: $position"
             )

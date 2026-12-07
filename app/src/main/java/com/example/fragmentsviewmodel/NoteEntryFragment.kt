@@ -1,4 +1,3 @@
-
 package com.example.fragmentsviewmodel
 
 import android.os.Bundle
@@ -11,7 +10,7 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 
-class Page1Fragment : Fragment() {
+class NoteEntryFragment : Fragment() {
 
     private lateinit var viewModel: MyViewModel
 
@@ -25,7 +24,7 @@ class Page1Fragment : Fragment() {
             .get(MyViewModel::class.java)
 
         val view = inflater.inflate(
-            R.layout.page1_fragment,
+            R.layout.notentry_fragment,
             container,
             false
         )
@@ -38,12 +37,9 @@ class Page1Fragment : Fragment() {
         viewModel.date.observe(viewLifecycleOwner) { newValue ->
             dateText.text = newValue
         }
-
         button.setOnClickListener {
-            viewModel.value.value = value.text.toString()
             viewModel.addNote(value.text.toString())
         }
-
         clrButton.setOnClickListener {
             value.setText("")
         }
