@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/daybook_surface"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="16dp">
+
+    <!-- Top Contextual Bar -->
+    <LinearLayout
+        android:id="@+id/header_detail_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_back"
+            style="@style/Widget.Material3.Button.OutlinedButton.Icon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Back to My Notes"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:padding="0dp"
+            app:backgroundTint="@color/daybook_surface_container_lowest"
+            app:cornerRadius="999dp"
+            app:icon="@drawable/baseline_arrow_back_24"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconSize="20dp"
+            app:iconTint="@color/daybook_on_surface"
+            app:strokeColor="@color/daybook_outline_variant"
+            app:strokeWidth="1dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:fontFamily="serif"
+            android:text="Daybook"
+            android:textColor="@color/daybook_on_surface"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Screen Title, Note Icon & Saved Date Pill -->
+    <TextView
+        android:id="@+id/tv_detail_heading"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="serif"
+        android:text="Saved Note"
+        android:textColor="@color/daybook_on_surface"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header_detail_bar" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_detail_icon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="8dp"
+        app:cardBackgroundColor="@color/daybook_secondary_container"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_detail_heading">
+
+        <ImageView
+            android:id="@+id/iv_detail_default_icon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:contentDescription="Default note icon"
+            android:src="@drawable/baseline_menu_book_24"
+            app:tint="@color/daybook_on_secondary_container" />
+
+        <ImageView
+            android:id="@+id/iv_detail_custom_icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Custom note icon"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_note_date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        app:cardBackgroundColor="@color/daybook_secondary_container"
+        app:cardCornerRadius="999dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintBottom_toBottomOf="@id/card_detail_icon"
+        app:layout_constraintStart_toEndOf="@id/card_detail_icon"
+        app:layout_constraintTop_toTopOf="@id/card_detail_icon">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:contentDescription="@null"
+                android:src="@drawable/baseline_edit_calendar_24"
+                app:tint="@color/daybook_on_secondary_container" />
+
+            <TextView
+                android:id="@+id/tv_note_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textColor="@color/daybook_on_secondary_container"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="Monday, December 7, 2026" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Scrollable Note Content Card -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_note_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="16dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/action_buttons_row"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/card_note_date">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/daybook_surface_container_lowest"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/daybook_outline_variant"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Read-only Full Note Content -->
+                <TextView
+                    android:id="@+id/tv_note_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingMultiplier="1.35"
+                    android:textColor="@color/daybook_on_surface"
+                    android:textIsSelectable="true"
+                    android:textSize="16sp"
+                    tools:text="Wrapped up the Kotlin fragment navigation prototype for our Android studio lab. Taking a quiet ten-minute break with green tea before reviewing the XML constraints." />
+
+                <!-- Inline Edit Mode Input (hidden until Edit is tapped) -->
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_note_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:gravity="top|start"
+                    android:hint="Write your note..."
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:lineSpacingMultiplier="1.35"
+                    android:minLines="6"
+                    android:textColor="@color/daybook_on_surface"
+                    android:textColorHint="@color/daybook_on_surface_variant"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Action Buttons: Delete & Edit / Save -->
+    <LinearLayout
+        android:id="@+id/action_buttons_row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="100dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_delete_note"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Delete"
+            android:textColor="@color/daybook_on_surface"
+            android:textSize="14sp"
+            app:cornerRadius="999dp"
+            app:icon="@drawable/baseline_delete_24"
+            app:iconGravity="textStart"
+            app:iconSize="18dp"
+            app:iconTint="@color/daybook_on_surface_variant"
+            app:strokeColor="@color/daybook_outline_variant" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_edit_note"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1.5"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Edit Note"
+            android:textColor="@color/daybook_on_primary"
+            android:textSize="14sp"
+            app:backgroundTint="@color/daybook_primary"
+            app:cornerRadius="999dp"
+            app:icon="@drawable/baseline_edit_24"
+            app:iconGravity="textStart"
+            app:iconSize="18dp"
+            app:iconTint="@color/daybook_on_primary" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

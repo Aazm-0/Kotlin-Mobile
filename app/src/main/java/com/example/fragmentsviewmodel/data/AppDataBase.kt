@@ -6,7 +6,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 // The table inside the database version and version control = false
-@Database(entities = [Note::class], version = 1, exportSchema = false)
+// The evrsion of database changed cause schema changed now date
+@Database(entities = [Note::class], version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     // The methods
     abstract fun noteDao(): NotesDao

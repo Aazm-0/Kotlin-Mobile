@@ -6,8 +6,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.RequiresApi
+import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.fragmentsviewmodel.R
@@ -41,7 +43,7 @@ class NoteDetailFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         return inflater.inflate(
-            R.layout.notedetail_fragment,
+            R.layout.updatednotedetail_fragment,
             container,
             false
         )
@@ -64,6 +66,9 @@ class NoteDetailFragment : Fragment() {
         val editButton = view.findViewById<MaterialButton>(R.id.btn_edit_note)
         val editNoteText = view.findViewById<TextInputEditText>(R.id.et_note_content)
 
+        val defaultIcon = view.findViewById<ImageView>(R.id.iv_detail_default_icon)
+        val custom = view.findViewById<ImageView>(R.id.iv_detail_custom_icon)
+
         // Toggle for isEditing or not
         var isEditing = false
 
@@ -76,6 +81,13 @@ class NoteDetailFragment : Fragment() {
         if(note != null){
             noteText.text = note.text
             dateText.text = formatDate(note.date)
+            if(note.imageUri !=null){
+                defaultIcon.visibility = View.GONE
+                custom.setImageURI(note.imageUri.toUri())
+                custom.visibility = View.VISIBLE
+            }
+
+
             deleteButton.setOnClickListener {
             viewModel.deleteNode(note)
                 parentFragmentManager.popBackStack()
