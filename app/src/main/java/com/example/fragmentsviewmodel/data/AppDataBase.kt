@@ -1,4 +1,4 @@
-package com.example.fragmentsviewmodel
+package com.example.fragmentsviewmodel.data
 
 import android.content.Context
 import androidx.room.Database

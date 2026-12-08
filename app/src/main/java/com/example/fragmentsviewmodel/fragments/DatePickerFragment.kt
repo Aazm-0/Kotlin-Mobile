@@ -7,7 +7,7 @@ import android.widget.CalendarView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.example.fragmentsviewmodel.MyViewModel
+import com.example.fragmentsviewmodel.data.MyViewModel
 import com.example.fragmentsviewmodel.R
 import com.example.fragmentsviewmodel.util.PageNavigator
 import com.google.android.material.button.MaterialButton

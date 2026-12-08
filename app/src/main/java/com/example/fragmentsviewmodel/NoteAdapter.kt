@@ -7,6 +7,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.fragmentsviewmodel.data.Note
 import com.example.fragmentsviewmodel.util.formatDate
 
 class NoteAdapter : ListAdapter<Note, NoteAdapter.NoteViewHolder>(DiffCallback) {
@@ -33,7 +34,7 @@ class NoteAdapter : ListAdapter<Note, NoteAdapter.NoteViewHolder>(DiffCallback) 
 
     private object DiffCallback : DiffUtil.ItemCallback<Note>() {
         // Notes have no ID, so identity falls back to equality
-        override fun areItemsTheSame(old: Note, new: Note) = old == new
+        override fun areItemsTheSame(old: Note, new: Note) = old.id == new.id
         override fun areContentsTheSame(old: Note, new: Note) = old == new
     }
 }

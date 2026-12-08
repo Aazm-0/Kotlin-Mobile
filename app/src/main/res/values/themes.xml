@@ -6,4 +6,13 @@
     </style>
 
     <style name="Theme.FragmentsViewModel" parent="Base.Theme.FragmentsViewModel" />
+    <style name="Daybook.DatePicker" parent="ThemeOverlay.Material3.MaterialCalendar">
+        <item name="colorPrimary">@color/daybook_primary</item>
+        <item name="colorOnPrimary">@color/daybook_on_primary</item>
+        <item name="colorSurface">@color/daybook_surface</item>
+        <item name="colorOnSurface">@color/daybook_on_surface</item>
+        <item name="colorSecondaryContainer">@color/daybook_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/daybook_on_secondary_container</item>
+    </style>
 </resources>
+

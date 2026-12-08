@@ -1,6 +1,7 @@
 package com.example.fragmentsviewmodel.util
 
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 fun formatDate(dateString: String):String{
@@ -13,4 +14,13 @@ fun formatDate(dateString: String):String{
 
     // This will format it into the output string converting date->string and make it compulsory
     return outputFormat.format(date!!)
+}
+
+fun initialFormatDate(timestamp: Long): String {
+    val formatter = SimpleDateFormat(
+        "yyyy-M-dd",
+        Locale.getDefault()
+    )
+
+    return formatter.format(Date(timestamp))
 }

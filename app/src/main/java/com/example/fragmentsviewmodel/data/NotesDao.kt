@@ -1,4 +1,4 @@
-package com.example.fragmentsviewmodel
+package com.example.fragmentsviewmodel.data
 
 import androidx.lifecycle.LiveData
 import androidx.room.Dao
