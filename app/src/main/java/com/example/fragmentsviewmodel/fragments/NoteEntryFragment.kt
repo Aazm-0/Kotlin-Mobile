@@ -1,4 +1,4 @@
-package com.example.fragmentsviewmodel
+package com.example.fragmentsviewmodel.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,9 +6,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
-import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.example.fragmentsviewmodel.MyViewModel
+import com.example.fragmentsviewmodel.R
+import com.example.fragmentsviewmodel.util.formatDate
+import com.google.android.material.chip.Chip
 
 class NoteEntryFragment : Fragment() {
 
@@ -24,18 +27,18 @@ class NoteEntryFragment : Fragment() {
             .get(MyViewModel::class.java)
 
         val view = inflater.inflate(
-            R.layout.notentry_fragment,
+            R.layout.noteentry_fragment,
             container,
             false
         )
 
-        val value = view.findViewById<EditText>(R.id.editValue)
-        val dateText = view.findViewById<TextView>(R.id.textView_Date)
-        val button = view.findViewById<Button>(R.id.vButton)
-        val clrButton = view.findViewById<Button>(R.id.btnClear)
+        val value = view.findViewById<EditText>(R.id.et_note_body)
+        val dateText = view.findViewById<Chip>(R.id.chip_selected_date)
+        val button = view.findViewById<Button>(R.id.btn_save_note)
+        val clrButton = view.findViewById<Button>(R.id.btn_clear)
 
         viewModel.date.observe(viewLifecycleOwner) { newValue ->
-            dateText.text = newValue
+            dateText.text = formatDate(newValue)
         }
         button.setOnClickListener {
             viewModel.addNote(value.text.toString())

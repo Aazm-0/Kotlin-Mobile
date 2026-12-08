@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="daybook_primary">#325346</color>
+    <color name="daybook_on_primary">#FFFFFF</color>
+    <color name="daybook_primary_container">#4A6B5D</color>
+    <color name="daybook_secondary_container">#D5E3DA</color>
+    <color name="daybook_on_secondary_container">#58665F</color>
+
+    <color name="daybook_surface">#FAF9F7</color>
+    <color name="daybook_surface_container_lowest">#FFFFFF</color>
+    <color name="daybook_surface_container_low">#F4F4F1</color>
+    <color name="daybook_on_surface">#1A1C1B</color>
+    <color name="daybook_on_surface_variant">#414844</color>
+    <color name="daybook_outline_variant">#C1C8C3</color>
 </resources>

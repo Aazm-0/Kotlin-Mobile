@@ -7,15 +7,16 @@ import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.fragmentsviewmodel.util.formatDate
 
 class NoteAdapter : ListAdapter<Note, NoteAdapter.NoteViewHolder>(DiffCallback) {
 
     class NoteViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val date: TextView = itemView.findViewById(R.id.dateText)
-        private val text: TextView = itemView.findViewById(R.id.NoteTxt)
+        private val date: TextView = itemView.findViewById(R.id.tv_note_date)
+        private val text: TextView = itemView.findViewById(R.id.tv_note_preview)
 
         fun bind(note: Note) {
-            date.text = note.date
+            date.text = formatDate( note.date)
             text.text = note.text
         }
     }

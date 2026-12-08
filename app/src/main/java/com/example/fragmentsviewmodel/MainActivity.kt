@@ -26,10 +26,22 @@ class MainActivity : AppCompatActivity() {
 
         // Connect the tabs to the ViewPager2
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
-            tab.text = when (position) {
-                0 -> "Date Picked"
-                1 -> "Note"
-                2 -> "All Notes"
+            when (position) {
+                0 -> {
+                    tab.text = "Select Date"
+                    tab.setIcon(R.drawable.baseline_edit_calendar_24)
+                }
+
+                1 -> {
+                    tab.text = "Write Note"
+                    tab.setIcon(R.drawable.baseline_edit_note_24)
+                }
+
+                2 -> {
+                    tab.text = "My Notes"
+                    tab.setIcon(R.drawable.baseline_menu_book_24)
+                }
+
                 else -> ""
             }
         }.attach()
