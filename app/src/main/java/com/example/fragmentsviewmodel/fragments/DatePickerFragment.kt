@@ -2,12 +2,14 @@ package com.example.fragmentsviewmodel.fragments
 
 import android.os.Bundle
 import android.view.View
+import android.widget.Button
 import android.widget.CalendarView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.fragmentsviewmodel.MyViewModel
 import com.example.fragmentsviewmodel.R
+import com.example.fragmentsviewmodel.util.PageNavigator
 import com.google.android.material.button.MaterialButton
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -22,6 +24,7 @@ class DatePickerFragment : Fragment(R.layout.datepicker_fragment) {
 
         viewModel = ViewModelProvider(requireActivity()).get(MyViewModel::class.java)
 
+        val myNotesNavBtn = view.findViewById<Button>(R.id.btn_header_my_notes)
         val calendarView = view.findViewById<CalendarView>(R.id.calendar_view)
         val selectedDateText = view.findViewById<TextView>(R.id.tv_selected_date_value)
         val jumpTodayButton = view.findViewById<MaterialButton>(R.id.btn_jump_today)
@@ -59,12 +62,12 @@ class DatePickerFragment : Fragment(R.layout.datepicker_fragment) {
             )
         }
 
-//        continueButton.setOnClickListener {
-//            // Go to NoteEntryFragment: see note below
-//            parentFragmentManager.beginTransaction()
-//                .replace(R.id.fragment_container, NoteEntryFragment()) // change to your container's ID
-//                .addToBackStack(null)
-//                .commit()
-//        }
+        continueButton.setOnClickListener {
+            (requireActivity() as PageNavigator).navigateToPage(1)
+        }
+
+        myNotesNavBtn.setOnClickListener {
+            (requireActivity() as PageNavigator).navigateToPage(2)
+        }
     }
 }

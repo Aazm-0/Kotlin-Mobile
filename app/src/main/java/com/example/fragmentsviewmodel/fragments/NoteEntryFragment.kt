@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.fragmentsviewmodel.MyViewModel
 import com.example.fragmentsviewmodel.R
+import com.example.fragmentsviewmodel.util.PageNavigator
 import com.example.fragmentsviewmodel.util.formatDate
 import com.google.android.material.chip.Chip
 
@@ -32,6 +33,7 @@ class NoteEntryFragment : Fragment() {
             false
         )
 
+        val myNotesNavBtn = view.findViewById<Button>(R.id.btn_header_my_notes3)
         val value = view.findViewById<EditText>(R.id.et_note_body)
         val dateText = view.findViewById<Chip>(R.id.chip_selected_date)
         val button = view.findViewById<Button>(R.id.btn_save_note)
@@ -46,6 +48,13 @@ class NoteEntryFragment : Fragment() {
         clrButton.setOnClickListener {
             value.setText("")
         }
+        myNotesNavBtn.setOnClickListener {
+            (requireActivity() as PageNavigator).navigateToPage(2)
+        }
+        dateText.setOnClickListener {
+            (requireActivity() as PageNavigator).navigateToPage(0)
+        }
+
 
         return view
     }

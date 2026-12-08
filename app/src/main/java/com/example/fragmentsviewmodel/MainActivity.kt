@@ -4,10 +4,13 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.viewpager2.widget.ViewPager2
+import com.example.fragmentsviewmodel.util.PageNavigator
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), PageNavigator {
+
+    private lateinit var viewPager: ViewPager2
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,7 +22,7 @@ class MainActivity : AppCompatActivity() {
 
         // Find the tabs and ViewPager2
         val tabLayout = findViewById<TabLayout>(R.id.tab_layout)
-        val viewPager = findViewById<ViewPager2>(R.id.pager)
+        viewPager = findViewById<ViewPager2>(R.id.pager)
 
         // Connect the adapter
         viewPager.adapter = PageAdapter(this)
@@ -45,5 +48,9 @@ class MainActivity : AppCompatActivity() {
                 else -> ""
             }
         }.attach()
+    }
+
+    override fun navigateToPage(pageNum: Int) {
+        viewPager.currentItem= pageNum
     }
 }
