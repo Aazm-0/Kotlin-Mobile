@@ -118,4 +118,23 @@ class MyViewModel(application: Application) : AndroidViewModel(application) {
             _dateFilter.value
         )
     }
+
+    // We arent going to pass whole object in detail fragment just its id so this going to fetch it back
+    fun getFilteredNote(noteId: Long): Note?{
+        return notes.value?.find { note -> note.id == noteId }
+    }
+
+    // Deletion of the node
+    fun deleteNode(note:Note){
+        viewModelScope.launch{
+            dao.deleteNote(note)
+        }
+    }
+
+    // Updation of note
+    fun updateNote(note:Note){
+        viewModelScope.launch {
+            dao.updateNote(note)
+        }
+    }
 }

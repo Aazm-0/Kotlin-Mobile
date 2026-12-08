@@ -21,7 +21,6 @@ import com.example.fragmentsviewmodel.data.MyViewModel
 import com.example.fragmentsviewmodel.NoteAdapter
 import com.example.fragmentsviewmodel.R
 import com.example.fragmentsviewmodel.util.PageNavigator
-import com.example.fragmentsviewmodel.util.formatDate
 import com.example.fragmentsviewmodel.util.initialFormatDate
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
@@ -54,7 +53,12 @@ class NoteListFragment : Fragment() {
         val dateFltBtn = view.findViewById<MaterialButton>(R.id.btn_calendar_filter)
         val newNoteBtnNav = view.findViewById<Button>(R.id.btn_new_note)
         val recycleViewer = view.findViewById<RecyclerView>(R.id.rv_saved_notes)
-        val adapter = NoteAdapter()
+        val adapter = NoteAdapter{
+            note -> val detailFragment = NoteDetailFragment.newInstance(note.id)
+            // This will change out activities fragment manager state thus making detail container visible and have the detail fragment mounted on to it
+
+            parentFragmentManager.beginTransaction().add(R.id.detail_container,detailFragment).addToBackStack(null).commit()
+        }
         // Making the chip visible once we get the value
         val dateFltChip = view.findViewById<Chip>(R.id.chip_date_range)
         recycleViewer.layoutManager = LinearLayoutManager(requireContext())
@@ -110,6 +114,8 @@ class NoteListFragment : Fragment() {
             viewModel.clearDateFilter()
         }
 
+
+        // Search input funcitonality
         searchInput.addTextChangedListener(object: TextWatcher{
             override fun afterTextChanged(s: Editable?) {
 
