@@ -12,4 +12,5 @@
     <color name="daybook_on_surface">#1A1C1B</color>
     <color name="daybook_on_surface_variant">#414844</color>
     <color name="daybook_outline_variant">#C1C8C3</color>
+    <color name="daybook_primary_pressed">#315F50</color>
 </resources>

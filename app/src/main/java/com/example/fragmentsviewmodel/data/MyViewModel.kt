@@ -22,7 +22,8 @@ data class Note(
     val id: Long = 0,
     val date: String,
     val text: String,
-    val imageUri:String? = null
+    val imageUri:String? = null,
+    val audioPath:String? = null
 )
 
 // Store it as time starts in the begining
@@ -65,8 +66,8 @@ class MyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // Here the notes appends the date value from the model here not the actual file thus
-    fun addNote(text: String,imageUri: String?) {
-        val note = Note(date = _date.value.orEmpty(), text = text, imageUri = imageUri)
+    fun addNote(text: String,imageUri: String?,audioPath: String?) {
+        val note = Note(date = _date.value.orEmpty(), text = text, imageUri = imageUri, audioPath = audioPath)
         viewModelScope.launch { dao.insert(note) }
     }
 

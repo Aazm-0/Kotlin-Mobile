@@ -7,7 +7,8 @@ import androidx.room.RoomDatabase
 
 // The table inside the database version and version control = false
 // The evrsion of database changed cause schema changed now date
-@Database(entities = [Note::class], version = 2, exportSchema = false)
+// Version 3 audio files
+@Database(entities = [Note::class], version = 3, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     // The methods
     abstract fun noteDao(): NotesDao

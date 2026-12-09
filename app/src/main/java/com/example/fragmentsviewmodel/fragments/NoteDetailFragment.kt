@@ -1,5 +1,6 @@
 package com.example.fragmentsviewmodel.fragments
 
+import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -14,13 +15,20 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.fragmentsviewmodel.R
 import com.example.fragmentsviewmodel.data.MyViewModel
+import com.example.fragmentsviewmodel.util.formatAudioTime
 import com.example.fragmentsviewmodel.util.formatDate
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textview.MaterialTextView
+import java.io.File
 
 class NoteDetailFragment : Fragment() {
     // Use same view model from as name list so same data sharing
     private val viewModel: MyViewModel by activityViewModels()
+
+    // THe media player
+    private var mediaPlayer: MediaPlayer? = null
 
     companion object {
         // This is going to be the key whch can then be retrived in the actual fragment to retrieve the data
@@ -37,13 +45,38 @@ class NoteDetailFragment : Fragment() {
 
     }
 
+    private fun playPauseRecording(file: File,playButton: MaterialButton,audioTime: TextView) {
+        if (mediaPlayer?.isPlaying == true) {
+            mediaPlayer?.pause()
+            playButton.setIconResource(R.drawable.baseline_play_arrow_24)
+            return
+        }
+
+        if (mediaPlayer == null) {
+            mediaPlayer = MediaPlayer().apply {
+                setDataSource(file.absolutePath)
+                prepare()
+
+                val totalDuration = duration
+                audioTime.text = "0:00 / ${formatAudioTime(totalDuration)}"
+                setOnCompletionListener {
+                    it.seekTo(0)
+                    playButton.setIconResource(R.drawable.baseline_play_arrow_24)
+                }
+            }
+        }
+
+        mediaPlayer?.start()
+        playButton.setIconResource(R.drawable.baseline_pause_24)
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         return inflater.inflate(
-            R.layout.updatednotedetail_fragment,
+            R.layout.updatednotedetail1_fragment,
             container,
             false
         )
@@ -57,6 +90,7 @@ class NoteDetailFragment : Fragment() {
 
         var dateText = view.findViewById<TextView>(R.id.tv_note_date)
         var noteText = view.findViewById<TextView>(R.id.tv_note_content)
+        val textViewDuration = view.findViewById<TextView>(R.id.tv_detail_audio_duration)
 
         // Get the note id from our arg
         val noteId = requireArguments().getLong(NOTE_ID)
@@ -65,9 +99,11 @@ class NoteDetailFragment : Fragment() {
         val deleteButton = view.findViewById<Button>(R.id.btn_delete_note)
         val editButton = view.findViewById<MaterialButton>(R.id.btn_edit_note)
         val editNoteText = view.findViewById<TextInputEditText>(R.id.et_note_content)
+        val pausePlayBtn = view.findViewById<MaterialButton>(R.id.btn_detail_audio_play)
 
         val defaultIcon = view.findViewById<ImageView>(R.id.iv_detail_default_icon)
         val custom = view.findViewById<ImageView>(R.id.iv_detail_custom_icon)
+        val audioView = view.findViewById<MaterialCardView>(R.id.card_detail_audio)
 
         // Toggle for isEditing or not
         var isEditing = false
@@ -81,6 +117,29 @@ class NoteDetailFragment : Fragment() {
         if(note != null){
             noteText.text = note.text
             dateText.text = formatDate(note.date)
+
+            val audioPath = note.audioPath
+            if(note.audioPath !=null){
+                val audioFile = File(audioPath)
+                if(audioFile.exists()){
+                    audioView.visibility = View.VISIBLE
+
+                    val player = MediaPlayer()
+                    player.setDataSource(audioFile.absolutePath)
+                    player.prepare()
+
+                    textViewDuration.text =
+                        "0:00 / ${formatAudioTime(player.duration)}"
+
+                    player.release()
+
+                    pausePlayBtn.setOnClickListener {
+                        playPauseRecording(audioFile, pausePlayBtn, textViewDuration)
+                    }
+                }
+            }
+
+
             if(note.imageUri !=null){
                 defaultIcon.visibility = View.GONE
                 custom.setImageURI(note.imageUri.toUri())
@@ -120,7 +179,14 @@ class NoteDetailFragment : Fragment() {
                 editButton.setIconResource(R.drawable.baseline_edit_24)
                 isEditing = false
             }
-        }
+            }
+
 
     }}
+
+    override fun onDestroyView() {
+        mediaPlayer?.release()
+        mediaPlayer = null
+        super.onDestroyView()
+    }
 }
